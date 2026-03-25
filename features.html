@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina Design Features - Technical Details</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0f0f0f;
+      --bg-darker: #050505;
+      --accent: #c0c0c0;
+      --accent-bright: #e8e8e8;
+      --text-primary: #ffffff;
+      --text-secondary: #b0b0b0;
+      --text-dim: #808080;
+      --border-light: #2a2a2a;
+    }
+
+    html, body {
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+      color: var(--text-primary);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      padding: 25px 0;
+      border-bottom: 1px solid var(--border-light);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 15, 15, 0.8);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      padding: 11px 32px;
+      background: var(--accent);
+      color: var(--bg-dark);
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      box-shadow: 0 8px 20px rgba(192, 192, 192, 0.15);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-bright);
+      transform: translateY(-2px);
+    }
+
+    /* ─── PAGE TITLE ─── */
+    .page-title {
+      padding: 100px 0 60px;
+      text-align: center;
+    }
+
+    .page-title h1 {
+      font-size: 52px;
+      font-weight: 300;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    .page-title h1 strong {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .page-title p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* ─── FEATURES DETAILS ─── */
+    .features-section {
+      padding: 80px 0;
+    }
+
+    .feature-detail {
+      margin-bottom: 120px;
+      padding-bottom: 80px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .feature-detail:last-child {
+      border-bottom: none;
+    }
+
+    .feature-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .feature-icon-large {
+      font-size: 56px;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .feature-header-content h2 {
+      font-size: 40px;
+      font-weight: 300;
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+
+    .feature-header-content h2 strong {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .feature-header-content p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    .feature-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: flex-start;
+    }
+
+    .feature-explanation {
+      background: rgba(26, 26, 26, 0.4);
+      border: 1px solid var(--border-light);
+      padding: 40px;
+      border-radius: 4px;
+    }
+
+    .feature-explanation h3 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .feature-explanation p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .tech-specs {
+      background: rgba(26, 26, 26, 0.3);
+      border: 1px solid var(--border-light);
+      padding: 30px;
+      border-radius: 4px;
+      margin-top: 20px;
+    }
+
+    .tech-specs h4 {
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .spec-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .spec-label {
+      color: var(--text-secondary);
+      font-weight: 600;
+      min-width: 140px;
+    }
+
+    .spec-value {
+      color: var(--text-dim);
+      font-weight: 300;
+    }
+
+    .feature-diagram {
+      background: rgba(26, 26, 26, 0.5);
+      border: 1px solid var(--border-light);
+      padding: 30px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 350px;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ─── COMPARISON TABLE ─── */
+    .comparison-section {
+      padding: 80px 0;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .comparison-title {
+      font-size: 36px;
+      font-weight: 300;
+      text-align: center;
+      margin-bottom: 50px;
+      letter-spacing: -1px;
+    }
+
+    .comparison-title strong {
+      font-weight: 700;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(26, 26, 26, 0.3);
+      border: 1px solid var(--border-light);
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 18px 24px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 13px;
+    }
+
+    .comparison-table th {
+      background: rgba(192, 192, 192, 0.05);
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .comparison-table td {
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .check {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 80px 0 30px;
+      border-top: 1px solid var(--border-light);
+      background: rgba(0, 0, 0, 0.3);
+      margin-top: 80px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 50px;
+      margin-bottom: 40px;
+    }
+
+    .footer-section h4 {
+      font-size: 11px;
+      margin-bottom: 20px;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-section a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12px;
+      transition: color 0.3s;
+      font-weight: 300;
+    }
+
+    .footer-section a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-light);
+      padding-top: 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 300;
+    }
+
+    @media (max-width: 768px) {
+      .feature-body {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-header {
+        flex-direction: column;
+      }
+
+      .page-title h1 {
+        font-size: 36px;
+      }
+
+      nav {
+        gap: 20px;
+      }
+
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="header-content">
+      <a href="index.html" class="logo">Lumina <span>Design</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="#">Features</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://app.lightillumina.com" class="btn-primary">Launch App</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE TITLE -->
+<section class="page-title">
+  <div class="container">
+    <h1>Complete <strong>Features</strong> List</h1>
+    <p>Detailed technical specifications and how each feature works under the hood.</p>
+  </div>
+</section>
+
+<!-- FEATURES DETAILS -->
+<section class="features-section">
+  <div class="container">
+
+    <!-- FEATURE 1: CANVAS -->
+    <div class="feature-detail">
+      <div class="feature-header">
+        <div class="feature-icon-large">🖱️</div>
+        <div class="feature-header-content">
+          <h2>Interactive <strong>Canvas</strong></h2>
+          <p>Konva.js powered 2D canvas with advanced rendering, zoom, pan, and grid snapping for precise fixture placement.</p>
+        </div>
+      </div>
+
+      <div class="feature-body">
+        <div class="feature-explanation">
+          <h3>How It Works</h3>
+          <p>Lumina uses <strong>Konva.js</strong>, a high-performance 2D canvas library, to render the lighting design. The canvas supports:</p>
+          <p><strong>Zoom Control:</strong> 0.3x to 5x magnification using mouse wheel. Perfect for detailed work or overview.</p>
+          <p><strong>Pan:</strong> Hold spacebar + drag or use middle mouse button to pan across your floor plan.</p>
+          <p><strong>Grid Snap:</strong> Toggle snap-to-grid (500mm intervals) for alignment without thinking about coordinates.</p>
+          <p><strong>Multi-Floor Support:</strong> Design multiple floors independently. Switch between floors with tabs.</p>
+          <p><strong>Multi-Room Support:</strong> Create unlimited rooms per floor. All rooms visible simultaneously—active in bright cyan, inactive rooms dimmed.</p>
+          <p><strong>Fixture Placement:</strong> Click to place, drag to position. Double-click to delete. Precision positioning without frustration.</p>
+
+          <div class="tech-specs">
+            <h4>Technical Specs</h4>
+            <div class="spec-item">
+              <span class="spec-label">Canvas Size:</span>
+              <span class="spec-value">1400×750px (responsive)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Zoom Range:</span>
+              <span class="spec-value">0.3x – 5x</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Grid Interval:</span>
+              <span class="spec-value">500mm (configurable)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Max Fixtures/Floor:</span>
+              <span class="spec-value">Unlimited (performance tested to 500+)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Rendering:</span>
+              <span class="spec-value">Canvas 2D + WebGL acceleration</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-diagram">
+          <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(192,192,192,0.1)" stroke-width="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="400" height="350" fill="url(#grid)"/>
+            <rect x="50" y="30" width="300" height="200" fill="none" stroke="#06b6d4" stroke-width="2" stroke-dasharray="5,5"/>
+            <text x="70" y="50" font-size="11" fill="#06b6d4" font-weight="700">ACTIVE ROOM</text>
+            
+            <!-- Fixtures -->
+            <circle cx="100" cy="80" r="8" fill="#c0c0c0"/>
+            <text x="100" y="85" font-size="9" fill="#000" text-anchor="middle" font-weight="700">F1</text>
+            
+            <circle cx="200" cy="70" r="8" fill="#c0c0c0"/>
+            <text x="200" y="75" font-size="9" fill="#000" text-anchor="middle" font-weight="700">F2</text>
+            
+            <circle cx="300" cy="90" r="8" fill="#c0c0c0"/>
+            <text x="300" y="95" font-size="9" fill="#000" text-anchor="middle" font-weight="700">F3</text>
+            
+            <!-- Zoom indicator -->
+            <text x="200" y="260" font-size="11" fill="#c0c0c0" text-anchor="middle" font-weight="600">Zoom: 1.0x | Pan: ✓ | Grid Snap: ✓</text>
+            
+            <!-- Inactive room -->
+            <rect x="50" y="250" width="150" height="80" fill="none" stroke="rgba(192,192,192,0.3)" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <text x="60" y="265" font-size="10" fill="rgba(192,192,192,0.5)">Inactive Room</text>
+            
+            <g>
+              <line x1="50" y1="330" x2="350" y2="330" stroke="#c0c0c0" stroke-width="1" marker-end="url(#arrowhead)"/>
+              <text x="200" y="350" font-size="10" fill="#c0c0c0" text-anchor="middle">Konva.js Canvas (WebGL Rendering)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURE 2: LUX CALCULATIONS -->
+    <div class="feature-detail">
+      <div class="feature-header">
+        <div class="feature-icon-large">☀️</div>
+        <div class="feature-header-content">
+          <h2>Real-Time Lux <strong>Calculations</strong></h2>
+          <p>IES Lumen Method with Room Cavity Ratio and Utilization Factor for accurate light distribution analysis.</p>
+        </div>
+      </div>
+
+      <div class="feature-body">
+        <div class="feature-explanation">
+          <h3>How It Works</h3>
+          <p><strong>IES Lumen Method:</strong> Industry-standard calculation using the Inverse Square Law and Cosine Law.</p>
+          <p><strong>Room Cavity Ratio (RCR):</strong> Automatically calculated from room dimensions. Determines how light distributes in different room shapes (long narrow vs square).</p>
+          <p><strong>Utilization Factor (UF):</strong> Lookup table based on ceiling/wall/floor reflectance. Shows how much light is actually used vs wasted.</p>
+          <p><strong>Maintenance Factor (MF):</strong> Default 0.80 (20% light loss over time). Accounts for fixture depreciation and dust accumulation.</p>
+          <p><strong>Real-Time Updates:</strong> Every time you move a fixture, add one, or change settings, lux values recalculate instantly.</p>
+          <p><strong>Status Indicators:</strong> GOOD (on target), OVERLIT (too bright), UNDERLIT (too dim), DIM (critically low).</p>
+
+          <div class="tech-specs">
+            <h4>Calculation Method</h4>
+            <div class="spec-item">
+              <span class="spec-label">Formula:</span>
+              <span class="spec-value">E = (Φ × UF × MF) / A</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Where:</span>
+              <span class="spec-value">E = Illuminance (lux)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Φ = Luminous Flux (lumens)</span>
+              <span class="spec-value"></span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Update Rate:</span>
+              <span class="spec-value">Real-time (< 100ms latency)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Precision:</span>
+              <span class="spec-value">±2% at 0.75m working plane</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-diagram">
+          <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lux-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#0066ff;stop-opacity:0.8" />
+                <stop offset="25%" style="stop-color:#00ff00;stop-opacity:0.8" />
+                <stop offset="50%" style="stop-color:#ffff00;stop-opacity:0.8" />
+                <stop offset="75%" style="stop-color:#ff8800;stop-opacity:0.8" />
+                <stop offset="100%" style="stop-color:#ff0000;stop-opacity:0.8" />
+              </linearGradient>
+            </defs>
+            
+            <!-- Room -->
+            <rect x="50" y="40" width="300" height="180" fill="url(#lux-gradient)" opacity="0.7"/>
+            
+            <!-- Fixture -->
+            <circle cx="200" cy="80" r="8" fill="#fff" stroke="#000" stroke-width="1"/>
+            <text x="200" y="85" font-size="9" fill="#000" text-anchor="middle" font-weight="700">F1</text>
+            
+            <!-- Info text -->
+            <text x="200" y="250" font-size="12" fill="#c0c0c0" text-anchor="middle" font-weight="700">Heat Map Distribution</text>
+            
+            <!-- Legend -->
+            <g>
+              <rect x="40" y="280" width="15" height="15" fill="#0066ff"/>
+              <text x="65" y="293" font-size="10" fill="#c0c0c0">150 lux (Low)</text>
+            </g>
+            <g>
+              <rect x="40" y="310" width="15" height="15" fill="#ffff00"/>
+              <text x="65" y="323" font-size="10" fill="#c0c0c0">400 lux (Good)</text>
+            </g>
+            <g>
+              <rect x="210" y="280" width="15" height="15" fill="#ff8800"/>
+              <text x="235" y="293" font-size="10" fill="#c0c0c0">550 lux (Bright)</text>
+            </g>
+            <g>
+              <rect x="210" y="310" width="15" height="15" fill="#ff0000"/>
+              <text x="235" y="323" font-size="10" fill="#c0c0c0">700+ lux (Over)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURE 3: HEAT MAP -->
+    <div class="feature-detail">
+      <div class="feature-header">
+        <div class="feature-icon-large">🌈</div>
+        <div class="feature-header-content">
+          <h2>Heat Map <strong>Visualization</strong></h2>
+          <p>6-stop color gradient heat map with grid-based lux distribution showing light coverage instantly.</p>
+        </div>
+      </div>
+
+      <div class="feature-body">
+        <div class="feature-explanation">
+          <h3>How It Works</h3>
+          <p><strong>Grid Resolution:</strong> The room is divided into a 0.5m × 0.5m grid. Each grid point calculates lux using Inverse Square Law.</p>
+          <p><strong>Inverse Square Law:</strong> Light intensity decreases with the square of distance: E = I / d²</p>
+          <p><strong>Cosine Correction:</strong> Accounts for angle of incidence. Light hitting at 60° is less intense than perpendicular.</p>
+          <p><strong>6-Stop Color Gradient:</strong> Blue (150 lux) → Cyan → Green → Yellow → Orange → Red (600+ lux). Easy visual assessment.</p>
+          <p><strong>Clipped to Boundary:</strong> Heat map respects room edges. No calculation outside walls.</p>
+          <p><strong>Lux Legend:</strong> On-screen legend shows exact lux values for each color band.</p>
+
+          <div class="tech-specs">
+            <h4>Heat Map Specs</h4>
+            <div class="spec-item">
+              <span class="spec-label">Grid Size:</span>
+              <span class="spec-value">0.5m × 0.5m cells</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Color Stops:</span>
+              <span class="spec-value">6 bands (blue → red)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Calculation:</span>
+              <span class="spec-value">Cosine-cube law per point</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Update Speed:</span>
+              <span class="spec-value">Real-time (GPU accelerated)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Performance:</span>
+              <span class="spec-value">< 200ms for large rooms</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-diagram">
+          <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heat" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#0066ff;stop-opacity:1" />
+                <stop offset="20%" style="stop-color:#00ff00;stop-opacity:1" />
+                <stop offset="40%" style="stop-color:#ffff00;stop-opacity:1" />
+                <stop offset="60%" style="stop-color:#ff8800;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#ff0000;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            
+            <!-- Grid visualization -->
+            <defs>
+              <pattern id="smallgrid" width="10" height="10" patternUnits="userSpaceOnUse">
+                <path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+              </pattern>
+            </defs>
+            
+            <!-- Heat map -->
+            <rect x="50" y="40" width="300" height="180" fill="url(#heat)" opacity="0.8"/>
+            <rect x="50" y="40" width="300" height="180" fill="url(#smallgrid)"/>
+            
+            <!-- Fixture marker -->
+            <circle cx="200" cy="85" r="6" fill="#fff" stroke="#000" stroke-width="1"/>
+            
+            <!-- Arrow showing calculation -->
+            <line x1="200" y1="85" x2="150" y2="150" stroke="#fff" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
+            <text x="160" y="135" font-size="9" fill="#fff" font-weight="600">E = I/d²</text>
+            
+            <!-- Legend -->
+            <text x="50" y="250" font-size="11" fill="#c0c0c0" font-weight="700">0.5m Grid Cell Calculation:</text>
+            <g>
+              <rect x="50" y="260" width="12" height="12" fill="#0066ff"/>
+              <text x="70" y="268" font-size="10" fill="#c0c0c0">150 lx</text>
+            </g>
+            <g>
+              <rect x="140" y="260" width="12" height="12" fill="#00ff00"/>
+              <text x="160" y="268" font-size="10" fill="#c0c0c0">300 lx</text>
+            </g>
+            <g>
+              <rect x="230" y="260" width="12" height="12" fill="#ffff00"/>
+              <text x="250" y="268" font-size="10" fill="#c0c0c0">400 lx</text>
+            </g>
+            <g>
+              <rect x="320" y="260" width="12" height="12" fill="#ff0000"/>
+              <text x="340" y="268" font-size="10" fill="#c0c0c0">600+ lx</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURE 4: DALI SYSTEM -->
+    <div class="feature-detail">
+      <div class="feature-header">
+        <div class="feature-icon-large">⚡</div>
+        <div class="feature-header-content">
+          <h2>Smart DALI <strong>Automation</strong></h2>
+          <p>Automatic DALI addressing, bus management, and driver schedule generation with visual address badges.</p>
+        </div>
+      </div>
+
+      <div class="feature-body">
+        <div class="feature-explanation">
+          <h3>How It Works</h3>
+          <p><strong>Toggle & Auto-Assign:</strong> Click DALI button. System instantly assigns addresses (D:1, D:2, ...) to all unprotocol'd fixtures.</p>
+          <p><strong>Node Limit Management:</strong> Choose 64 or 128 node limit. When limit reached, system auto-creates new bus line.</p>
+          <p><strong>Bus Cable Calculation:</strong> Calculates total bus cable length + 20% for bends. Shows in electrical panel.</p>
+          <p><strong>Driver Schedule:</strong> Automatically generates driver requirements. Shows mA output, dimming type (DALI 2.0), and node count.</p>
+          <p><strong>Topology Selection:</strong> Choose DAISY (series), STAR (hub), or MIXED topology. System validates wire runs.</p>
+          <p><strong>Status Indicator:</strong> SAFE (< 80% load), WARNING (80-95% load), FULL (at capacity). Visual on canvas.</p>
+
+          <div class="tech-specs">
+            <h4>DALI Specifications</h4>
+            <div class="spec-item">
+              <span class="spec-label">Node Limits:</span>
+              <span class="spec-value">64 or 128 nodes per bus</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Addressing:</span>
+              <span class="spec-value">Automatic D:1 to D:128</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Bus Voltage:</span>
+              <span class="spec-value">16V AC (measured)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Current/Address:</span>
+              <span class="spec-value">Varies by driver (10-50mA)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Auto Bus Creation:</span>
+              <span class="spec-value">At node limit threshold</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-diagram">
+          <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="grad-red" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#FF8E8E;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="grad-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#4ECDC4;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#6FE7DD;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            
+            <!-- Downlights -->
+            <circle cx="80" cy="60" r="8" fill="url(#grad-red)"/>
+            <text x="80" y="65" font-size="9" fill="#000" text-anchor="middle" font-weight="700">D1</text>
+            <circle cx="150" cy="45" r="8" fill="url(#grad-red)"/>
+            <text x="150" y="50" font-size="9" fill="#000" text-anchor="middle" font-weight="700">D2</text>
+            <circle cx="220" cy="60" r="8" fill="url(#grad-red)"/>
+            <text x="220" y="65" font-size="9" fill="#000" text-anchor="middle" font-weight="700">D3</text>
+            <circle cx="290" cy="50" r="8" fill="url(#grad-red)"/>
+            <text x="290" y="55" font-size="9" fill="#000" text-anchor="middle" font-weight="700">D4</text>
+            
+            <!-- Wall sconces -->
+            <rect x="60" y="140" width="14" height="35" fill="url(#grad-cyan)"/>
+            <text x="67" y="162" font-size="8" fill="#000" text-anchor="middle" font-weight="700">D5</text>
+            <rect x="150" y="150" width="14" height="35" fill="url(#grad-cyan)"/>
+            <text x="157" y="172" font-size="8" fill="#000" text-anchor="middle" font-weight="700">D6</text>
+            <rect x="320" y="135" width="14" height="35" fill="url(#grad-cyan)"/>
+            <text x="327" y="157" font-size="8" fill="#000" text-anchor="middle" font-weight="700">D7</text>
+            
+            <!-- DALI Bus line -->
+            <line x1="50" y1="200" x2="350" y2="200" stroke="#FFD93D" stroke-width="3" stroke-dasharray="8,4"/>
+            
+            <!-- Bus info -->
+            <text x="200" y="225" font-size="11" fill="#FFD93D" text-anchor="middle" font-weight="700">DALI 2.0 BUS</text>
+            <text x="200" y="245" font-size="10" fill="#c0c0c0" text-anchor="middle">7/64 Nodes • 320mA • Status: SAFE</text>
+            
+            <!-- Cable length -->
+            <g>
+              <line x1="50" y1="280" x2="350" y2="280" stroke="#c0c0c0" stroke-width="1" marker-end="url(#arrowhead)"/>
+              <text x="200" y="305" font-size="10" fill="#c0c0c0" text-anchor="middle">Calculated Bus Cable: 145m (+20% bends = 174m)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURE 5: FLOOR PLANS -->
+    <div class="feature-detail">
+      <div class="feature-header">
+        <div class="feature-icon-large">📄</div>
+        <div class="feature-header-content">
+          <h2>Floor Plan <strong>Management</strong></h2>
+          <p>Upload PDF, PNG, or JPG floor plans with high-quality rendering and room boundary drawing.</p>
+        </div>
+      </div>
+
+      <div class="feature-body">
+        <div class="feature-explanation">
+          <h3>How It Works</h3>
+          <p><strong>File Support:</strong> PNG, JPG (rasterized immediately). PDF (rendered via PDF.js at 4x quality).</p>
+          <p><strong>PDF Rendering:</strong> PDFs loaded via CDN worker for security. Rendered at 4x scale for sharp detail without huge file sizes.</p>
+          <p><strong>Background Layer:</strong> Floor plan becomes canvas background. Grid hides automatically when plan uploaded.</p>
+          <p><strong>Room Boundary Drawing:</strong> Click and drag directly on floor plan to draw rooms. Snaps to grid if enabled.</p>
+          <p><strong>Dimension Popup:</strong> After drawing, popup asks for exact width/height. Unit selector (m/mm/ft/in) in one click.</p>
+          <p><strong>Multi-Floor:</strong> Upload different plans per floor. All managed within one project.</p>
+
+          <div class="tech-specs">
+            <h4>Floor Plan Specs</h4>
+            <div class="spec-item">
+              <span class="spec-label">Formats:</span>
+              <span class="spec-value">PDF, PNG, JPG</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">PDF Rendering:</span>
+              <span class="spec-value">PDF.js CDN worker (4x scale)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Max File Size:</span>
+              <span class="spec-value">50MB (PDF), 25MB (image)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Resolution:</span>
+              <span class="spec-value">Up to 4K (4096×2048px)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Storage:</span>
+              <span class="spec-value">Firebase Cloud Storage</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-diagram">
+          <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
+            <!-- Document icon showing file types -->
+            <defs>
+              <pattern id="doc-grid" width="8" height="8" patternUnits="userSpaceOnUse">
+                <path d="M 8 0 L 0 0 0 8" fill="none" stroke="rgba(192,192,192,0.1)" stroke-width="0.5"/>
+              </pattern>
+            </defs>
+            
+            <!-- PDF file -->
+            <g>
+              <rect x="30" y="30" width="90" height="120" fill="rgba(255,100,100,0.15)" stroke="#FF6B6B" stroke-width="2" rx="4"/>
+              <text x="75" y="60" font-size="24" fill="#FF6B6B" text-anchor="middle" font-weight="700">PDF</text>
+              <text x="75" y="135" font-size="10" fill="#c0c0c0" text-anchor="middle">4x Quality</text>
+            </g>
+            
+            <!-- PNG file -->
+            <g>
+              <rect x="155" y="30" width="90" height="120" fill="rgba(100,200,255,0.15)" stroke="#4ECDC4" stroke-width="2" rx="4"/>
+              <text x="200" y="60" font-size="24" fill="#4ECDC4" text-anchor="middle" font-weight="700">PNG</text>
+              <text x="200" y="135" font-size="10" fill="#c0c0c0" text-anchor="middle">Direct Load</text>
+            </g>
+            
+            <!-- JPG file -->
+            <g>
+              <rect x="280" y="30" width="90" height="120" fill="rgba(255,200,100,0.15)" stroke="#FFD93D" stroke-width="2" rx="4"/>
+              <text x="325" y="60" font-size="24" fill="#FFD93D" text-anchor="middle" font-weight="700">JPG</text>
+              <text x="325" y="135" font-size="10" fill="#c0c0c0" text-anchor="middle">Direct Load</text>
+            </g>
+            
+            <!-- Rendering pipeline -->
+            <g>
+              <text x="200" y="190" font-size="11" fill="#c0c0c0" font-weight="700" text-anchor="middle">Upload → Render → Set as Background</text>
+              <line x1="50" y1="210" x2="350" y2="210" stroke="#c0c0c0" stroke-width="1"/>
+            </g>
+            
+            <!-- Room drawing -->
+            <g>
+              <text x="200" y="240" font-size="10" fill="#c0c0c0" text-anchor="middle" font-weight="600">Click + Drag to Draw Room Boundaries</text>
+              <rect x="80" y="260" width="100" height="60" fill="none" stroke="#06b6d4" stroke-width="2"/>
+              <text x="130" y="278" font-size="11" fill="#06b6d4" font-weight="700">Room 1</text>
+              <text x="130" y="325" font-size="9" fill="#c0c0c0" text-anchor="middle">8.5m × 6.2m</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURE 6: EXPORTS -->
+    <div class="feature-detail">
+      <div class="feature-header">
+        <div class="feature-icon-large">📊</div>
+        <div class="feature-header-content">
+          <h2>Professional <strong>Exports</strong></h2>
+          <p>PDF reports, Excel BOQ, and PNG snapshots ready for client delivery and procurement.</p>
+        </div>
+      </div>
+
+      <div class="feature-body">
+        <div class="feature-explanation">
+          <h3>How It Works</h3>
+          <p><strong>PDF Export:</strong> 8-page professional report including cover, lux summary, fixture schedule, electrical summary, room layouts, DALI addressing, and design notes.</p>
+          <p><strong>Excel BOQ:</strong> 3-sheet workbook: Fixture List (quantities, wattages, costs), Electrical Components (drivers, cables, control), and Summary (costs by category).</p>
+          <p><strong>PNG Export:</strong> High-resolution canvas snapshot (2x scale) for presentations, emails, or archival.</p>
+          <p><strong>PDF Generation:</strong> Server-side rendering ensures consistent output. Uses PDFKit library for reliable generation.</p>
+          <p><strong>Excel Generation:</strong> Uses ExcelJS for structured worksheets with formatting, formulas, and charts.</p>
+          <p><strong>File Management:</strong> All exports timestamped, stored in user project folder, downloadable anytime.</p>
+
+          <div class="tech-specs">
+            <h4>Export Specifications</h4>
+            <div class="spec-item">
+              <span class="spec-label">PDF Pages:</span>
+              <span class="spec-value">8 (A4, 300dpi)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">PDF Sections:</span>
+              <span class="spec-value">Cover, Summary, Schedule, Electrical, Layouts, Lux Maps, DALI Addressing</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Excel Sheets:</span>
+              <span class="spec-value">3 (Fixtures, Electrical, Summary)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">PNG Scale:</span>
+              <span class="spec-value">2x (2800×1500px)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Generation Time:</span>
+              <span class="spec-value">PDF: 2-5s | Excel: 1-2s | PNG: < 1s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-diagram">
+          <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
+            <!-- PDF -->
+            <g>
+              <rect x="30" y="40" width="100" height="140" fill="rgba(255,100,100,0.1)" stroke="#FF6B6B" stroke-width="2" rx="4"/>
+              <text x="80" y="65" font-size="12" fill="#FF6B6B" font-weight="700">PDF REPORT</text>
+              <line x1="40" y1="75" x2="120" y2="75" stroke="#FF6B6B" stroke-width="1"/>
+              <line x1="40" y1="85" x2="120" y2="85" stroke="rgba(255,107,107,0.5)" stroke-width="0.5"/>
+              <line x1="40" y1="95" x2="120" y2="95" stroke="rgba(255,107,107,0.5)" stroke-width="0.5"/>
+              <line x1="40" y1="105" x2="120" y2="105" stroke="rgba(255,107,107,0.5)" stroke-width="0.5"/>
+              <line x1="40" y1="115" x2="120" y2="115" stroke="rgba(255,107,107,0.5)" stroke-width="0.5"/>
+              <line x1="40" y1="125" x2="120" y2="125" stroke="rgba(255,107,107,0.5)" stroke-width="0.5"/>
+              <text x="80" y="160" font-size="10" fill="#c0c0c0" text-anchor="middle">8 Pages</text>
+              <text x="80" y="175" font-size="9" fill="#c0c0c0" text-anchor="middle">300 DPI</text>
+            </g>
+            
+            <!-- Excel -->
+            <g>
+              <rect x="150" y="40" width="100" height="140" fill="rgba(100,200,100,0.1)" stroke="#4ECDC4" stroke-width="2" rx="4"/>
+              <text x="200" y="65" font-size="12" fill="#4ECDC4" font-weight="700">EXCEL BOQ</text>
+              <g>
+                <rect x="160" y="75" width="80" height="50" fill="none" stroke="rgba(78,205,196,0.3)" stroke-width="0.5"/>
+                <line x1="160" y1="85" x2="240" y2="85" stroke="rgba(78,205,196,0.3)" stroke-width="0.5"/>
+                <line x1="160" y1="95" x2="240" y2="95" stroke="rgba(78,205,196,0.3)" stroke-width="0.5"/>
+                <line x1="160" y1="105" x2="240" y2="105" stroke="rgba(78,205,196,0.3)" stroke-width="0.5"/>
+              </g>
+              <text x="200" y="160" font-size="10" fill="#c0c0c0" text-anchor="middle">3 Sheets</text>
+              <text x="200" y="175" font-size="9" fill="#c0c0c0" text-anchor="middle">With Formulas</text>
+            </g>
+            
+            <!-- PNG -->
+            <g>
+              <rect x="270" y="40" width="100" height="140" fill="rgba(255,200,100,0.1)" stroke="#FFD93D" stroke-width="2" rx="4"/>
+              <text x="320" y="65" font-size="12" fill="#FFD93D" font-weight="700">PNG SNAPSHOT</text>
+              <rect x="280" y="80" width="80" height="50" fill="rgba(255,217,61,0.2)" stroke="#FFD93D" stroke-width="1"/>
+              <text x="320" y="160" font-size="10" fill="#c0c0c0" text-anchor="middle">2x Scale</text>
+              <text x="320" y="175" font-size="9" fill="#c0c0c0" text-anchor="middle">High Resolution</text>
+            </g>
+            
+            <!-- Download -->
+            <g>
+              <text x="200" y="240" font-size="11" fill="#c0c0c0" font-weight="700" text-anchor="middle">Ready for Download</text>
+              <text x="200" y="260" font-size="10" fill="#c0c0c0" text-anchor="middle">All formats timestamped & stored in project</text>
+              <circle cx="200" cy="300" r="15" fill="none" stroke="#c0c0c0" stroke-width="2"/>
+              <text x="200" y="308" font-size="20" fill="#c0c0c0" text-anchor="middle" font-weight="700">↓</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="comparison-section">
+  <div class="container">
+    <h2 class="comparison-title">Complete <strong>Feature Comparison</strong></h2>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Technical Implementation</th>
+          <th>Real-Time?</th>
+          <th>Accuracy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight: 600;">Canvas & Zoom</td>
+          <td>Konva.js with WebGL acceleration</td>
+          <td><span class="check">✓</span></td>
+          <td>Sub-pixel rendering</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Lux Calculation</td>
+          <td>IES Lumen Method + Inverse Square Law</td>
+          <td><span class="check">✓</span></td>
+          <td>±2% at working plane</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Heat Map</td>
+          <td>0.5m grid + Cosine-cube law</td>
+          <td><span class="check">✓</span></td>
+          <td>±3% per point</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">DALI Addressing</td>
+          <td>Sequential auto-assign algorithm</td>
+          <td><span class="check">✓</span></td>
+          <td>100% compliant (IEC 62386)</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Bus Calculation</td>
+          <td>Cumulative current + cable ohm calculation</td>
+          <td><span class="check">✓</span></td>
+          <td>±5% voltage drop</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Floor Plan Upload</td>
+          <td>PDF.js CDN rendering (4x scale)</td>
+          <td><span class="check">✓</span></td>
+          <td>Lossless preservation</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Room Dimensions</td>
+          <td>Firebase Firestore with geometry validation</td>
+          <td><span class="check">✓</span></td>
+          <td>0.01m precision</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Electrical Panel</td>
+          <td>MCB sizing tables + phase rotation logic</td>
+          <td><span class="check">✓</span></td>
+          <td>IEC 60898 compliant</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">PDF Export</td>
+          <td>PDFKit server-side rendering</td>
+          <td>On-demand</td>
+          <td>300 DPI A4</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Excel BOQ</td>
+          <td>ExcelJS with formulas & formatting</td>
+          <td>On-demand</td>
+          <td>Live cell formulas</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Project Storage</td>
+          <td>Firebase Firestore (asia-south1)</td>
+          <td><span class="check">✓</span></td>
+          <td>Real-time sync</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#">Features</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="https://app.lightillumina.com">Launch App</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Video Tutorials</a></li>
+          <li><a href="#">Community</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Lumina Design. Professional lighting design software. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

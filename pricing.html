@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina Design Pricing - Plans & Payment</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0f0f0f;
+      --bg-darker: #050505;
+      --accent: #c0c0c0;
+      --accent-bright: #e8e8e8;
+      --text-primary: #ffffff;
+      --text-secondary: #b0b0b0;
+      --border-light: #2a2a2a;
+    }
+
+    html, body {
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+      color: var(--text-primary);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      padding: 25px 0;
+      border-bottom: 1px solid var(--border-light);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 15, 15, 0.8);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      padding: 11px 32px;
+      background: var(--accent);
+      color: var(--bg-dark);
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-bright);
+      transform: translateY(-2px);
+    }
+
+    /* ─── PAGE TITLE ─── */
+    .page-title {
+      padding: 100px 0 60px;
+      text-align: center;
+    }
+
+    .page-title h1 {
+      font-size: 52px;
+      font-weight: 300;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    .page-title h1 strong {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .page-title p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* ─── PRICING SECTION ─── */
+    .pricing-section {
+      padding: 80px 0;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 50px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      padding: 60px 40px;
+      background: rgba(26, 26, 26, 0.4);
+      border: 1px solid var(--border-light);
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .pricing-card:hover {
+      border-color: var(--accent);
+      background: rgba(192, 192, 192, 0.06);
+      transform: translateY(-8px);
+    }
+
+    .pricing-card.featured {
+      border: 1.5px solid var(--accent);
+      background: rgba(192, 192, 192, 0.08);
+      transform: scale(1.05);
+    }
+
+    .pricing-card.featured:hover {
+      transform: scale(1.05) translateY(-8px);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      color: var(--accent);
+      padding: 8px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 50px;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .pricing-card h3 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .pricing-card p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+
+    .price-main {
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--accent);
+      margin: 25px 0;
+      letter-spacing: -1px;
+    }
+
+    .price-main small {
+      font-size: 20px;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    .price-gst {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin: 35px 0;
+    }
+
+    .pricing-features li {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+
+    .pricing-features li:before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 10px;
+    }
+
+    .payment-options {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn-payment {
+      flex: 1;
+      padding: 13px 20px;
+      border-radius: 0;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-test {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-test:hover {
+      background: rgba(192, 192, 192, 0.1);
+    }
+
+    .btn-live {
+      background: var(--accent);
+      color: var(--bg-dark);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-live:hover {
+      background: var(--accent-bright);
+    }
+
+    /* ─── TRIAL INFO ─── */
+    .trial-info {
+      background: rgba(26, 26, 26, 0.4);
+      border: 1px solid var(--border-light);
+      padding: 40px;
+      border-radius: 4px;
+      margin: 80px 0;
+      text-align: center;
+    }
+
+    .trial-info h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      font-weight: 300;
+      letter-spacing: -1px;
+    }
+
+    .trial-info h3 strong {
+      font-weight: 700;
+    }
+
+    .trial-info p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    /* ─── FAQ ─── */
+    .faq-section {
+      padding: 80px 0;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .faq-title {
+      font-size: 36px;
+      font-weight: 300;
+      text-align: center;
+      margin-bottom: 60px;
+      letter-spacing: -1px;
+    }
+
+    .faq-title strong {
+      font-weight: 700;
+    }
+
+    .faq-container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      padding: 28px;
+      background: rgba(26, 26, 26, 0.3);
+      border: 1px solid var(--border-light);
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .faq-item:hover {
+      border-color: var(--accent);
+      background: rgba(192, 192, 192, 0.04);
+    }
+
+    .faq-question {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-toggle {
+      font-size: 18px;
+      color: var(--accent);
+      transition: transform 0.3s;
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      font-size: 12px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .faq-item.active .faq-toggle {
+      transform: rotate(180deg);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 80px 0 30px;
+      border-top: 1px solid var(--border-light);
+      background: rgba(0, 0, 0, 0.3);
+      margin-top: 80px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 50px;
+      margin-bottom: 40px;
+    }
+
+    .footer-section h4 {
+      font-size: 11px;
+      margin-bottom: 20px;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-section a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12px;
+      transition: color 0.3s;
+      font-weight: 300;
+    }
+
+    .footer-section a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-light);
+      padding-top: 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 300;
+    }
+
+    @media (max-width: 768px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-card.featured {
+        transform: scale(1);
+      }
+
+      .page-title h1 {
+        font-size: 36px;
+      }
+
+      nav {
+        gap: 20px;
+      }
+
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="header-content">
+      <a href="index.html" class="logo">Lumina <span>Design</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="#">Pricing</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://app.lightillumina.com" class="btn-primary">Launch App</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE TITLE -->
+<section class="page-title">
+  <div class="container">
+    <h1>Simple, Transparent <strong>Pricing</strong></h1>
+    <p>14-day free trial. No credit card required. Auto-renews monthly, cancel anytime.</p>
+  </div>
+</section>
+
+<!-- PRICING CARDS -->
+<section class="pricing-section">
+  <div class="container">
+    <div class="pricing-grid">
+      <!-- PRO PLAN -->
+      <div class="pricing-card">
+        <h3>Pro</h3>
+        <p>For individual professionals and small teams</p>
+        <div class="price-main">₹999<small>/mo</small></div>
+        <div class="price-gst">+ 18% GST = ₹1,179/month</div>
+        
+        <ul class="pricing-features">
+          <li>Unlimited projects</li>
+          <li>5 active projects</li>
+          <li>All calculation features</li>
+          <li>Heat map & beam spread</li>
+          <li>DALI system design</li>
+          <li>Electrical module</li>
+          <li>PDF + Excel + PNG export</li>
+          <li>Email support (24h response)</li>
+        </ul>
+
+        <div class="payment-options">
+          <button class="btn-payment btn-test" onclick="initRazorpay('pro', 'test')">Test Mode</button>
+          <button class="btn-payment btn-live" onclick="initRazorpay('pro', 'live')">Subscribe</button>
+        </div>
+      </div>
+
+      <!-- PROFESSIONAL PLAN -->
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Recommended</div>
+        <h3>Professional</h3>
+        <p>Advanced features & priority support</p>
+        <div class="price-main">₹2,499<small>/mo</small></div>
+        <div class="price-gst">+ 18% GST = ₹2,949/month</div>
+        
+        <ul class="pricing-features">
+          <li>Everything in Pro</li>
+          <li>20 active projects</li>
+          <li>Team collaboration (up to 5 users)</li>
+          <li>Advanced analytics</li>
+          <li>Priority phone & email support</li>
+          <li>API access</li>
+          <li>Custom fixture library</li>
+          <li>Dedicated account manager</li>
+        </ul>
+
+        <div class="payment-options">
+          <button class="btn-payment btn-test" onclick="initRazorpay('professional', 'test')">Test Mode</button>
+          <button class="btn-payment btn-live" onclick="initRazorpay('professional', 'live')">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIAL INFO -->
+<section class="trial-info">
+  <div class="container">
+    <h3>Start Your <strong>14-Day Free Trial</strong></h3>
+    <p>No credit card required. Full access to all Pro features. Cancel anytime with one click. Upgrade to Professional to unlock advanced features.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <h2 class="faq-title">Pricing <strong>FAQ</strong></h2>
+    
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Can I cancel my subscription anytime?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Yes, absolutely. Cancel anytime with no penalties. You retain access until your current billing cycle ends. No questions asked.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Do you offer discounts for annual billing?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Currently, we offer monthly billing only. We're planning to add annual billing with 20% discount in Q3 2026. Subscribe to our blog for updates.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What payment methods do you accept?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          We accept all major credit cards (Visa, Mastercard, Amex), UPI, and other payment methods through Razorpay. All transactions are encrypted with 256-bit SSL.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Can I upgrade or downgrade my plan?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Yes. Upgrades are effective immediately. Downgrades take effect at the next billing cycle. We'll prorate any unused time.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Is there a minimum contract?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          No. We operate on month-to-month billing. No long-term contracts required. You're free to cancel whenever you want.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What happens to my data when I cancel?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Your data remains in your account for 30 days after cancellation. You can export all projects as PDF, Excel, or PNG during this time. After 30 days, we delete all data permanently.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Do you offer team discounts?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Yes. For teams of 5+ users, we offer custom pricing. Contact our sales team at sales@lumina-design.com for a quote.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What's included in the 14-day trial?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          The trial includes full access to all Pro features: unlimited projects, DALI design, heat maps, lux calculations, and all export formats. No features are restricted during trial.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="https://app.lightillumina.com">Launch App</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Video Tutorials</a></li>
+          <li><a href="#">Community</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Lumina Design. Professional lighting design software. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Razorpay payment handler
+  function initRazorpay(plan, mode) {
+    const testKey = 'rzp_test_SV3dyrZBplrDbT';
+    const liveKey = 'rzp_live_xxxxx';
+    
+    const key = mode === 'test' ? testKey : liveKey;
+    const amount = plan === 'pro' ? 1179 : 2949;
+    const planName = plan === 'pro' ? 'Pro' : 'Professional';
+    
+    if (mode === 'live' && key === 'rzp_live_xxxxx') {
+      alert('Live mode not configured yet. Please use Test Mode.');
+      return;
+    }
+
+    const email = prompt('Enter your email address:');
+    if (!email) return;
+
+    const options = {
+      key: key,
+      amount: amount * 100,
+      currency: 'INR',
+      name: 'Lumina Design',
+      description: `${planName} Plan - ₹${amount}/month`,
+      prefill: { email: email },
+      theme: { color: '#c0c0c0' },
+      notes: { plan: plan, mode: mode },
+      callback_url: 'https://app.lightillumina.com/payment-success'
+    };
+
+    const rzp = new Razorpay(options);
+    rzp.open();
+  }
+
+  // FAQ toggle
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('active');
+      document.querySelectorAll('.faq-item').forEach(other => {
+        if (other !== item) other.classList.remove('active');
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
