@@ -493,7 +493,6 @@
         <h3>Pro</h3>
         <p>For individual professionals and small teams</p>
         <div class="price-main">₹999<small>/mo</small></div>
-        <div class="price-gst">+ 18% GST = ₹1,179/month</div>
         
         <ul class="pricing-features">
           <li>Unlimited projects</li>
@@ -517,8 +516,7 @@
         <div class="pricing-badge">Recommended</div>
         <h3>Professional</h3>
         <p>Advanced features & priority support</p>
-        <div class="price-main">₹2,499<small>/mo</small></div>
-        <div class="price-gst">+ 18% GST = ₹2,949/month</div>
+        <div class="price-main">₹1,499<small>/mo</small></div>
         
         <ul class="pricing-features">
           <li>Everything in Pro</li>
@@ -691,7 +689,7 @@
     const liveKey = 'rzp_live_xxxxx';
     
     const key = mode === 'test' ? testKey : liveKey;
-    const amount = plan === 'pro' ? 1179 : 2949;
+    const amount = plan === 'pro' ? 999 : 1499;
     const planName = plan === 'pro' ? 'Pro' : 'Professional';
     
     if (mode === 'live' && key === 'rzp_live_xxxxx') {
